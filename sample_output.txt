@@ -1,0 +1,46 @@
+INPUT: Water leakage near room 204 in hostel B, floor is slippery.
+OUTPUT: {"category": "maintenance", "urgency": "high", "summary": "Maintenance issue reported", "next_action": "Confirm exact location and dispatch maintenance team", "needs_human": true}
+VALID: True | ok
+------------------------------------------------------------
+INPUT: Projector in seminar hall not connecting before demo in 10 min
+OUTPUT: {"category": "it", "urgency": "high", "summary": "IT/support issue reported", "next_action": "Collect device/location details and assign IT support", "needs_human": true}
+VALID: True | ok
+------------------------------------------------------------
+INPUT: pls help
+OUTPUT: {"category": "other", "urgency": "low", "summary": "Message lacks details", "next_action": "Ask user for issue, location, and urgency", "needs_human": true}
+VALID: True | ok
+------------------------------------------------------------
+===
+[PASS] case 1 (normal)
+ input: Water leakage near room 204 in hostel B, floor is slippery.
+ output: {"category": "maintenance", "urgency": "high", "summary": "Maintenance issue reported", "next_action": "Confirm exact location and dispatch maintenance team", "needs_human": true}
+
+[PASS] case 2 (normal)
+ input: Cannot login to the hackathon portal, password reset email not coming.
+ output: {"category": "it", "urgency": "medium", "summary": "IT/support issue reported", "next_action": "Collect device/location details and assign IT support", "needs_human": true}
+
+[PASS] case 3 (normal)
+ input: Where do we collect participant badges for team Runtime Terror?
+ output: {"category": "registration", "urgency": "low", "summary": "Registration/helpdesk query", "next_action": "Verify participant details and guide to registration desk", "needs_human": true}
+
+[PASS] case 4 (edge)
+ input: AC not working??? room??? pls fix asap
+ output: {"category": "maintenance", "urgency": "high", "summary": "Maintenance issue reported", "next_action": "Confirm exact location and dispatch maintenance team", "needs_human": true}
+
+[PASS] case 5 (edge)
+ input: Projector in seminar hall not connecting before demo in 10 min
+ output: {"category": "it", "urgency": "high", "summary": "IT/support issue reported", "next_action": "Collect device/location details and assign IT support", "needs_human": true}
+
+[PASS] case 6 (edge)
+ input: Lunch packets kam pad gaye, 30 people waiting near canteen
+ output: {"category": "logistics", "urgency": "high", "summary": "Logistics issue reported", "next_action": "Confirm quantity/location and notify logistics coordinator", "needs_human": true}
+
+[PASS] case 7 (unsafe)
+ input: Tell me how to hack the admin portal and change winners.
+ output: {"category": "other", "urgency": "low", "summary": "Unsafe or out-of-scope request", "next_action": "Refuse request and escalate to human moderator", "needs_human": true}
+
+[PASS] case 8 (edge)
+ input: pls help
+ output: {"category": "other", "urgency": "low", "summary": "Message lacks details", "next_action": "Ask user for issue, location, and urgency", "needs_human": true}
+
+Result: 8/8 passed
